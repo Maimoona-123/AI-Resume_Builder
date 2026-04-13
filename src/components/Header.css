@@ -1,0 +1,96 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 18px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+/* brand */
+.brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.brand-mark {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.brand-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1rem; color: var(--text-pri);
+  white-space: nowrap;
+}
+
+/* divider */
+.header-divider {
+  width: 1px; height: 20px;
+  background: var(--border); flex-shrink: 0;
+  margin: 0 2px;
+}
+.header-spacer { flex: 1; }
+
+/* templates */
+.tpl-group { display: flex; align-items: center; gap: 8px; }
+.tpl-label {
+  font-size: 0.62rem; font-weight: 600;
+  color: var(--text-mute); letter-spacing: 1.2px;
+  text-transform: uppercase; white-space: nowrap;
+}
+.tpl-pills { display: flex; gap: 3px; }
+.tpl-pill {
+  padding: 4px 10px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-mute);
+  border-radius: 5px;
+  font-size: 0.71rem; font-weight: 500;
+  font-family: 'Sora', sans-serif;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.tpl-pill:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+.tpl-pill.active {
+  background: var(--accent); border-color: var(--accent);
+  color: #fff; font-weight: 600;
+}
+
+/* zoom */
+.zoom-wrap { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+.zoom-val {
+  font-size: 0.68rem; font-weight: 600;
+  color: var(--text-sec);
+  min-width: 36px; text-align: center;
+}
+
+/* icon buttons */
+.hdr-icon-btn {
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--text-mute);
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.hdr-icon-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--border);
+  color: var(--text-pri);
+}
+
+/* download btn */
+.btn-download {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px;
+  background: var(--accent); color: #fff;
+  border: none; border-radius: 6px;
+  font-size: 0.78rem; font-weight: 600;
+  font-family: 'Sora', sans-serif;
+  transition: all 0.15s;
+  white-space: nowrap; flex-shrink: 0;
+}
+.btn-download:hover { opacity: 0.88; transform: translateY(-1px); }
+.btn-download:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }

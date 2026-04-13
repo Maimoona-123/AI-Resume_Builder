@@ -1,0 +1,143 @@
+.sidebar {
+  width: 420px;
+  flex-shrink: 0;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ── TAB NAV — 2-row grid, no overflow ── */
+.tab-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  height: 36px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-right: 1px solid var(--border);
+  color: var(--text-mute);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tab-btn:last-child { border-right: none; }
+.tab-btn:nth-child(4) { border-right: none; }
+.tab-btn:nth-child(5),
+.tab-btn:nth-child(6),
+.tab-btn:nth-child(7) {
+  border-top: 1px solid var(--border);
+  border-bottom: 2px solid transparent;
+}
+
+.tab-btn:hover { color: var(--text-pri); background: var(--bg-hover); }
+.tab-btn.active {
+  color: var(--accent);
+  background: var(--accent-dim);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+/* ── SIDEBAR BODY — proper scroll ── */
+.sidebar-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 18px 16px;
+  min-height: 0;
+}
+.sidebar-body::-webkit-scrollbar { width: 3px; }
+.sidebar-body::-webkit-scrollbar-thumb { background: var(--border-em); border-radius: 3px; }
+
+/* ── AI improve btn ── */
+.btn-improve {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-top: 6px; padding: 5px 10px;
+  font-size: 0.71rem; font-weight: 600;
+  background: transparent;
+  border: 1px solid var(--accent); color: var(--accent);
+  border-radius: 5px; font-family: 'Sora', sans-serif;
+  transition: all 0.15s; cursor: pointer;
+}
+.btn-improve:hover { background: var(--accent); color: #fff; }
+.btn-improve:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* ── color swatches ── */
+.color-presets { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+.color-swatch {
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 2px solid transparent; cursor: pointer; transition: all 0.13s;
+}
+.color-swatch:hover { transform: scale(1.15); }
+.color-swatch.selected {
+  border-color: var(--text-pri);
+  box-shadow: 0 0 0 2px var(--bg-surface);
+  transform: scale(1.15);
+}
+
+/* ── AI tools panel ── */
+.tools-section-title {
+  font-size: 0.72rem; font-weight: 700; color: var(--text-pri);
+  margin-bottom: 6px; display: flex; align-items: center; gap: 7px;
+}
+.tools-badge {
+  font-size: 0.58rem; font-weight: 700; padding: 2px 6px;
+  background: var(--accent); color: #fff; border-radius: 4px;
+  letter-spacing: 0.5px; text-transform: uppercase;
+}
+.tools-desc {
+  font-size: 0.72rem; color: var(--text-mute); line-height: 1.55;
+  margin-bottom: 10px;
+}
+
+/* ── JD scanner result ── */
+.jd-result {
+  background: var(--bg-raised); border: 1px solid var(--border);
+  border-radius: 8px; padding: 12px; margin-top: 6px;
+}
+.jd-insight {
+  font-size: 0.72rem; color: var(--text-sec); font-style: italic;
+  line-height: 1.55; margin-bottom: 10px;
+  padding-left: 10px; border-left: 2px solid var(--accent);
+}
+.jd-kw-label {
+  font-size: 0.63rem; font-weight: 700; color: var(--text-mute);
+  letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px;
+}
+.jd-kw { border-color: var(--accent) !important; color: var(--accent) !important; }
+.btn-add-kw {
+  width: 100%; padding: 7px; background: var(--accent-dim);
+  border: 1px solid var(--accent); color: var(--accent);
+  border-radius: 5px; font-size: 0.75rem; font-weight: 600;
+  font-family: 'Sora', sans-serif; transition: all 0.15s; cursor: pointer;
+}
+.btn-add-kw:hover:not(:disabled) { background: var(--accent); color: #fff; }
+.btn-add-kw:disabled { opacity: 0.5; cursor: default; }
+
+/* ── tone rewriter ── */
+.tone-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.tone-pill {
+  padding: 4px 11px; background: transparent;
+  border: 1px solid var(--border-em); color: var(--text-mute);
+  border-radius: 20px; font-size: 0.71rem; font-weight: 500;
+  font-family: 'Sora', sans-serif; transition: all 0.15s; cursor: pointer;
+}
+.tone-pill:hover { border-color: var(--accent); color: var(--accent); }
+.tone-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+
+/* ── form helpers ── */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
